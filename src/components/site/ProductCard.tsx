@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { MapPin, Package } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -9,16 +9,28 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { AVAILABILITY_LABEL, type Availability, type Product } from "@/lib/catalogue";
+import {
+  AVAILABILITY_LABEL,
+  productWhatsappUrl,
+  type Availability,
+  type Product,
+} from "@/lib/catalogue";
 import type { EnquiryField } from "@/lib/enquiry";
 import { cn } from "@/lib/utils";
 
 import { EnquiryForm } from "./EnquiryForm";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const PRODUCT_FIELDS: readonly EnquiryField[] = [
   { name: "name", label: "Your name", kind: "text", required: true },
   { name: "phone", label: "Phone number", kind: "tel", required: true },
-  { name: "quantity", label: "Quantity needed", kind: "text", placeholder: "e.g. 10 trays", wide: true },
+  {
+    name: "quantity",
+    label: "Quantity needed",
+    kind: "text",
+    placeholder: "e.g. 10 trays",
+    wide: true,
+  },
   { name: "message", label: "Anything else we should know", kind: "textarea" },
 ];
 
@@ -29,7 +41,9 @@ export function AvailabilityBadge({ availability }: { availability: Availability
         "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-wide",
         availability === "available"
           ? "bg-primary text-primary-foreground"
-          : "bg-gold text-gold-foreground",
+          : availability === "limited"
+            ? "bg-gold text-gold-foreground"
+            : "border border-primary-foreground/20 bg-forest-deep/90 text-primary-foreground",
       )}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
@@ -53,30 +67,63 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-2xl">{product.name}</h3>
-        <p className="mt-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-          <MapPin className="size-3.5 text-gold" />
-          {product.origin}
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-primary">
+          {product.category}
         </p>
+        <h3 className="mt-1.5 text-2xl">{product.name}</h3>
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <MapPin className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
+            {product.origin}
+          </span>
+          {product.unit ? (
+            <span className="flex items-center gap-1.5">
+              <Package className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
+              Unit: {product.unit}
+            </span>
+          ) : null}
+        </div>
         <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">{product.description}</p>
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button className="mt-6 w-full" size="lg" aria-label={`Enquire about ${product.name}`}>
-              Enquire
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
-            <DialogHeader>
-              <DialogTitle className="font-display text-3xl font-normal">{product.name}</DialogTitle>
-              <DialogDescription>
-                {product.availability === "available"
-                  ? "Tell us how much you need and we will confirm your order."
-                  : "This product is seasonal. Tell us what you need and we will confirm when it is in supply."}
-              </DialogDescription>
-            </DialogHeader>
-            <EnquiryForm title={`Product enquiry: ${product.name}`} fields={PRODUCT_FIELDS} />
-          </DialogContent>
-        </Dialog>
+        <div className="mt-6 grid gap-2">
+          <Button asChild variant="gold" className="w-full" size="lg">
+            <a
+              href={productWhatsappUrl(product.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Enquire on WhatsApp about ${product.name}`}
+            >
+              <WhatsAppIcon className="size-4" />
+              Enquire on WhatsApp
+            </a>
+          </Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button
+                variant="outline"
+                className="w-full"
+                size="sm"
+                aria-label={`Send a detailed enquiry about ${product.name}`}
+              >
+                Send enquiry form
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+              <DialogHeader>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                  {product.category}
+                </p>
+                <DialogTitle className="font-display text-3xl font-normal">
+                  {product.name}
+                </DialogTitle>
+                <DialogDescription>
+                  Tell us the quantity you need and we will confirm current availability, pricing
+                  and supply options.
+                </DialogDescription>
+              </DialogHeader>
+              <EnquiryForm title={`Product enquiry: ${product.name}`} fields={PRODUCT_FIELDS} />
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
     </article>
   );

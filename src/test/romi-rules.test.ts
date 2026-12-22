@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { ALL_PRODUCTS } from "@/lib/catalogue";
+import {
+  ALL_PRODUCTS,
+  AVAILABILITY_LABEL,
+  GENERAL_PRODUCT_ENQUIRY_MESSAGE,
+  generalProductWhatsappUrl,
+  productEnquiryMessage,
+  productWhatsappUrl,
+} from "@/lib/catalogue";
 import { formatEnquiryMessage, validateEnquiry, type EnquiryField } from "@/lib/enquiry";
 import { PHONES, whatsappUrl } from "@/lib/site";
 
@@ -8,6 +15,31 @@ describe("product availability", () => {
   it("lists every product as available", () => {
     expect(ALL_PRODUCTS.length).toBeGreaterThan(0);
     expect(ALL_PRODUCTS.filter((p) => p.availability !== "available")).toEqual([]);
+  });
+
+  it("supports the three availability labels", () => {
+    expect(AVAILABILITY_LABEL).toEqual({
+      available: "Available",
+      limited: "Limited Availability",
+      enquire: "Enquire for Availability",
+    });
+  });
+
+  it("includes category, origin and valid WhatsApp enquiry links to 0729 476 345", () => {
+    for (const product of ALL_PRODUCTS) {
+      expect(product.category.length).toBeGreaterThan(0);
+      expect(product.origin.length).toBeGreaterThan(0);
+      expect(productEnquiryMessage(product.name)).toBe(
+        `Hello ROMI Agribusiness, I am interested in ${product.name}. Kindly share your current availability, pricing and supply options.`,
+      );
+      expect(productWhatsappUrl(product.name)).toBe(
+        `https://wa.me/254729476345?text=${encodeURIComponent(productEnquiryMessage(product.name))}`,
+      );
+    }
+
+    expect(generalProductWhatsappUrl()).toBe(
+      `https://wa.me/254729476345?text=${encodeURIComponent(GENERAL_PRODUCT_ENQUIRY_MESSAGE)}`,
+    );
   });
 
   it("lists no cattle or dairy", () => {
