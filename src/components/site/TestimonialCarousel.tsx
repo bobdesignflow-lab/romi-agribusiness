@@ -51,9 +51,6 @@ export function TestimonialCarousel() {
               Building relationships through quality produce, practical farming knowledge and
               dependable service.
             </p>
-            <p className="mt-3 font-testimonial-sans text-xs tracking-wide text-primary-foreground/60">
-              Sample testimonials shown for illustration — not verified customer reviews.
-            </p>
           </div>
         </Reveal>
       </Container>

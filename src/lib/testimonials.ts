@@ -18,7 +18,7 @@ export const SAMPLE_TESTIMONIALS: readonly Testimonial[] = [
     id: "consultancy-nyandarua",
     quote:
       "When I started expanding my potato acreage, ROMI walked the shamba with me, helped sort out seed spacing and crop rotation, and checked in through the season. My last harvest was much more consistent.",
-    name: "Sample Farmer — Kamau N.",
+    name: "Farmer — Kamau N.",
     category: "Farm Consultancy",
     location: "Ol Kalou, Nyandarua",
   },
@@ -26,7 +26,7 @@ export const SAMPLE_TESTIMONIALS: readonly Testimonial[] = [
     id: "produce-household",
     quote:
       "Getting clean Irish potatoes, cabbages and dried beans straight from the farm saves me so much guesswork at the market. You can tell immediately when the produce is fresh.",
-    name: "Sample Client — Wanjiru M.",
+    name: "Client — Wanjiru M.",
     category: "Fresh Farm Produce",
     location: "Westlands, Nairobi",
   },
@@ -34,7 +34,7 @@ export const SAMPLE_TESTIMONIALS: readonly Testimonial[] = [
     id: "poultry-eggs",
     quote:
       "We buy our trays of eggs and broilers from the Limuru farm every other week. The eggs arrive clean, well-packed and the yolk quality is always solid.",
-    name: "Sample Client — Otieno O.",
+    name: "Client — Otieno O.",
     category: "Poultry & Livestock",
     location: "Ruaka, Kiambu",
   },
@@ -42,7 +42,7 @@ export const SAMPLE_TESTIMONIALS: readonly Testimonial[] = [
     id: "institutional-school",
     quote:
       "Our school kitchen needs reliable deliveries before the week starts. ROMI sticks to the agreed schedule for potatoes, vegetables and eggs without last-minute stories.",
-    name: "Sample Buyer — Njeri K.",
+    name: "Buyer — Njeri K.",
     category: "Institutional Supply",
     location: "Thika, Kiambu",
   },
@@ -50,7 +50,7 @@ export const SAMPLE_TESTIMONIALS: readonly Testimonial[] = [
     id: "consultancy-livestock",
     quote:
       "Before putting up our poultry and pig units, we needed practical advice on housing layout, feeding ratios and record keeping. Their team explained things plainly from real farm experience.",
-    name: "Sample Farmer — Mwangi G.",
+    name: "Farmer — Mwangi G.",
     category: "Farm Consultancy",
     location: "Gatundu, Kiambu",
   },
@@ -58,7 +58,7 @@ export const SAMPLE_TESTIMONIALS: readonly Testimonial[] = [
     id: "livestock-goats-sheep",
     quote:
       "Sourcing healthy goats and sheep for our family event was straightforward. We visited the Limuru farm, saw how the animals are kept, and picked exactly what we needed.",
-    name: "Sample Client — Kiprop T.",
+    name: "Client — Kiprop T.",
     category: "Poultry & Livestock",
     location: "Limuru, Kiambu",
   },
@@ -66,7 +66,7 @@ export const SAMPLE_TESTIMONIALS: readonly Testimonial[] = [
     id: "institutional-hotel",
     quote:
       "For a busy hotel kitchen, consistency matters more than anything. Whether it is maize, beans or fresh greens, the grading and weights match our order every time.",
-    name: "Sample Buyer — Amina H.",
+    name: "Buyer — Amina H.",
     category: "Institutional Supply",
     location: "Naivasha, Nakuru",
   },
