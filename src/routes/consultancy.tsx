@@ -7,7 +7,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { CheckList, Container, SectionHeading } from "@/components/site/Section";
 import { Split } from "@/components/site/Split";
-import type { EnquiryField } from "@/lib/enquiry";
+import { CONSULTANCY_ENQUIRY_FIELDS } from "@/lib/enquiry";
 import { IMG } from "@/lib/images";
 import { pageHead } from "@/lib/site";
 
@@ -27,17 +27,6 @@ const SERVICES = [
   { icon: Tractor, title: "Farm management", text: "Support with the day-to-day running and organisation of a working farm." },
   { icon: GraduationCap, title: "Agricultural training", text: "Training for farmers and farm teams." },
 ] as const;
-
-const SERVICE_OPTIONS = [...SERVICES.map((s) => s.title), "Not sure yet"] as const;
-
-const FIELDS: readonly EnquiryField[] = [
-  { name: "name", label: "Your name", kind: "text", required: true },
-  { name: "phone", label: "Phone number", kind: "tel", required: true },
-  { name: "email", label: "Email", kind: "email" },
-  { name: "location", label: "Farm location", kind: "text", placeholder: "County or town" },
-  { name: "service", label: "Service needed", kind: "select", required: true, options: SERVICE_OPTIONS, wide: true },
-  { name: "message", label: "Tell us about your farm or plans", kind: "textarea", required: true },
-];
 
 function Consultancy() {
   return (
@@ -115,7 +104,11 @@ function Consultancy() {
           </Reveal>
           <Reveal delay={120} className="lg:col-span-7">
             <div className="rounded-lg border border-border bg-secondary p-6 sm:p-10">
-              <EnquiryForm title="Consultation request" fields={FIELDS} submitLabel="Request consultation" />
+              <EnquiryForm
+                title="Farm Consultancy Enquiry"
+                fields={CONSULTANCY_ENQUIRY_FIELDS}
+                submitLabel="Send consultation enquiry"
+              />
             </div>
           </Reveal>
         </Container>

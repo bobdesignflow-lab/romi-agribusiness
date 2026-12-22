@@ -6,7 +6,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { Container, SectionHeading } from "@/components/site/Section";
-import type { EnquiryField } from "@/lib/enquiry";
+import { GENERAL_ENQUIRY_FIELDS } from "@/lib/enquiry";
 import { IMG } from "@/lib/images";
 import { LOCATIONS, pageHead } from "@/lib/site";
 
@@ -18,20 +18,6 @@ export const Route = createFileRoute("/contact")({
     ),
   component: Contact,
 });
-
-const FIELDS: readonly EnquiryField[] = [
-  { name: "name", label: "Your name", kind: "text", required: true },
-  { name: "phone", label: "Phone number", kind: "tel", required: true },
-  { name: "email", label: "Email", kind: "email" },
-  {
-    name: "subject",
-    label: "What is this about",
-    kind: "select",
-    required: true,
-    options: ["Product order or enquiry", "Bulk or institutional supply", "Farm consultancy", "Something else"],
-  },
-  { name: "message", label: "Your message", kind: "textarea", required: true },
-];
 
 const LOCATION_IMAGES = [IMG.potatoes, IMG.goats] as const;
 
@@ -65,7 +51,11 @@ function Contact() {
                 Fill in your details and choose which of our numbers to send it to.
               </p>
               <div className="mt-8">
-                <EnquiryForm title="General enquiry" fields={FIELDS} submitLabel="Send enquiry" />
+                <EnquiryForm
+                  title="General Enquiry"
+                  fields={GENERAL_ENQUIRY_FIELDS}
+                  submitLabel="Send enquiry via WhatsApp"
+                />
               </div>
             </div>
           </Reveal>

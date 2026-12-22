@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { ContactLines } from "@/components/site/ContactLines";
 import { CtaBand } from "@/components/site/CtaBand";
+import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { PageHero } from "@/components/site/PageHero";
 import { AvailabilityBadge, ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -10,6 +11,7 @@ import { Container, Eyebrow } from "@/components/site/Section";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, generalProductWhatsappUrl } from "@/lib/catalogue";
+import { PRODUCT_ENQUIRY_FIELDS } from "@/lib/enquiry";
 import { IMG } from "@/lib/images";
 import { pageHead } from "@/lib/site";
 
@@ -80,18 +82,18 @@ function Products() {
 
       <section
         id="general-enquiry"
-        className="scroll-mt-36 bg-forest-deep py-20 text-primary-foreground lg:py-24"
+        className="scroll-mt-36 bg-forest-deep py-20 text-primary-foreground lg:py-28"
       >
-        <Container className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
-          <Reveal>
-            <Eyebrow>General &amp; bulk enquiries</Eyebrow>
+        <Container className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <Eyebrow>Produce &amp; product enquiry</Eyebrow>
             <h2 className="mt-5 text-4xl leading-[1.1] text-balance sm:text-5xl">
               Ordering multiple products or buying in bulk?
             </h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/75">
-              Reach out on WhatsApp for mixed orders, wholesale quantities or scheduled supply for
-              schools, hotels, businesses and institutions. Pricing and current availability are
-              confirmed on enquiry.
+            <p className="mt-5 text-lg leading-relaxed text-primary-foreground/75">
+              Fill in your order details to prepare a complete WhatsApp enquiry, or reach out
+              directly for mixed orders, wholesale quantities and scheduled institutional supply.
+              Pricing and current availability are confirmed on enquiry.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="gold" size="xl">
@@ -102,21 +104,37 @@ function Products() {
                   aria-label="Enquire on WhatsApp about bulk orders or multiple products"
                 >
                   <WhatsAppIcon className="size-4" />
-                  Enquire on WhatsApp
+                  Quick WhatsApp enquiry
                 </a>
               </Button>
               <Button asChild variant="onDark" size="xl">
                 <Link to="/institutional-supply">
-                  Request a bulk quotation <ArrowRight />
+                  Institutional supply <ArrowRight />
                 </Link>
               </Button>
             </div>
+            <div className="mt-10">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-gold">
+                Call or WhatsApp directly
+              </p>
+              <ContactLines onDark />
+            </div>
           </Reveal>
-          <Reveal delay={120}>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-gold">
-              Call or WhatsApp directly
-            </p>
-            <ContactLines onDark />
+          <Reveal delay={120} className="lg:col-span-7">
+            <div className="rounded-lg border border-primary-foreground/15 bg-secondary p-6 text-foreground sm:p-10">
+              <h3 className="text-3xl sm:text-4xl">Produce &amp; Product Enquiry</h3>
+              <p className="mt-2 text-muted-foreground">
+                Tell us what you need and we will confirm current availability, pricing and supply
+                options via WhatsApp.
+              </p>
+              <div className="mt-8">
+                <EnquiryForm
+                  title="Produce & Product Enquiry"
+                  fields={PRODUCT_ENQUIRY_FIELDS}
+                  submitLabel="Send product enquiry"
+                />
+              </div>
+            </div>
           </Reveal>
         </Container>
       </section>

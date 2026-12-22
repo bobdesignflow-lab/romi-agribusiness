@@ -7,7 +7,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { CheckList, Container, SectionHeading } from "@/components/site/Section";
 import { Split } from "@/components/site/Split";
-import type { EnquiryField } from "@/lib/enquiry";
+import { INSTITUTIONAL_ENQUIRY_FIELDS } from "@/lib/enquiry";
 import { IMG } from "@/lib/images";
 import { pageHead } from "@/lib/site";
 
@@ -32,18 +32,6 @@ const STEPS = [
   { title: "Receive a quotation", text: "We confirm what we can supply and prepare a quotation for you." },
   { title: "Agree your schedule", text: "We agree a one-off bulk order or a regular supply schedule with you." },
 ] as const;
-
-const FIELDS: readonly EnquiryField[] = [
-  { name: "institution", label: "Institution name", kind: "text", required: true },
-  { name: "type", label: "Type of institution", kind: "select", required: true, options: ["School", "Hotel or restaurant", "Business", "Other institution"] },
-  { name: "contact", label: "Contact person", kind: "text", required: true },
-  { name: "phone", label: "Phone number", kind: "tel", required: true },
-  { name: "email", label: "Email", kind: "email" },
-  { name: "location", label: "Delivery location", kind: "text", required: true, placeholder: "Town or county" },
-  { name: "products", label: "Products and quantities needed", kind: "textarea", required: true, placeholder: "e.g. 30 trays of eggs, 10 bags of potatoes" },
-  { name: "frequency", label: "How often", kind: "select", required: true, options: ["One-off order", "Weekly", "Every two weeks", "Monthly", "Not sure yet"], wide: true },
-  { name: "notes", label: "Additional notes", kind: "textarea" },
-];
 
 function Institutional() {
   return (
@@ -125,7 +113,11 @@ function Institutional() {
           </Reveal>
           <Reveal delay={120} className="lg:col-span-7">
             <div className="rounded-lg border border-border bg-secondary p-6 sm:p-10">
-              <EnquiryForm title="Bulk quotation request" fields={FIELDS} submitLabel="Request quotation" />
+              <EnquiryForm
+                title="Institutional & Bulk Supply Enquiry"
+                fields={INSTITUTIONAL_ENQUIRY_FIELDS}
+                submitLabel="Send supply enquiry"
+              />
             </div>
           </Reveal>
         </Container>

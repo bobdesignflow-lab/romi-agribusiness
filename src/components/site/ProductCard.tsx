@@ -15,24 +15,17 @@ import {
   type Availability,
   type Product,
 } from "@/lib/catalogue";
-import type { EnquiryField } from "@/lib/enquiry";
+import { PRODUCT_ENQUIRY_FIELDS } from "@/lib/enquiry";
 import { cn } from "@/lib/utils";
 
 import { EnquiryForm } from "./EnquiryForm";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
-const PRODUCT_FIELDS: readonly EnquiryField[] = [
-  { name: "name", label: "Your name", kind: "text", required: true },
-  { name: "phone", label: "Phone number", kind: "tel", required: true },
-  {
-    name: "quantity",
-    label: "Quantity needed",
-    kind: "text",
-    placeholder: "e.g. 10 trays",
-    wide: true,
-  },
-  { name: "message", label: "Anything else we should know", kind: "textarea" },
-];
+const UNIT_TO_OPTION: Record<string, string> = {
+  Crate: "crates",
+  Bag: "bags",
+  Tray: "trays",
+};
 
 export function AvailabilityBadge({ availability }: { availability: Availability }) {
   return (
@@ -120,7 +113,17 @@ export function ProductCard({ product }: { product: Product }) {
                   and supply options.
                 </DialogDescription>
               </DialogHeader>
-              <EnquiryForm title={`Product enquiry: ${product.name}`} fields={PRODUCT_FIELDS} />
+              <EnquiryForm
+                title="Produce & Product Enquiry"
+                fields={PRODUCT_ENQUIRY_FIELDS}
+                defaults={{
+                  products: product.name,
+                  ...(product.unit && UNIT_TO_OPTION[product.unit]
+                    ? { unit: UNIT_TO_OPTION[product.unit] }
+                    : {}),
+                }}
+                submitLabel="Send product enquiry"
+              />
             </DialogContent>
           </Dialog>
         </div>

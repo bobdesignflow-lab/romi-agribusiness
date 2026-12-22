@@ -8,7 +8,15 @@ import {
   productEnquiryMessage,
   productWhatsappUrl,
 } from "@/lib/catalogue";
-import { formatEnquiryMessage, validateEnquiry, type EnquiryField } from "@/lib/enquiry";
+import {
+  CONSULTANCY_ENQUIRY_FIELDS,
+  GENERAL_ENQUIRY_FIELDS,
+  INSTITUTIONAL_ENQUIRY_FIELDS,
+  PRODUCT_ENQUIRY_FIELDS,
+  formatEnquiryMessage,
+  validateEnquiry,
+  type EnquiryField,
+} from "@/lib/enquiry";
 import { PHONES, whatsappUrl } from "@/lib/site";
 
 describe("product availability", () => {
@@ -75,6 +83,52 @@ describe("enquiries", () => {
       expect(formatEnquiryMessage("General enquiry", fields, result.data)).toBe(
         "ROMI Agribusiness — General enquiry\nName: Wanjiru\nPhone: 0712 345 678",
       );
+    }
+  });
+
+  it("defines all four tailored enquiry forms with required email rules", () => {
+    expect(GENERAL_ENQUIRY_FIELDS.find((f) => f.name === "email")?.required).toBeFalsy();
+    expect(PRODUCT_ENQUIRY_FIELDS.find((f) => f.name === "email")?.required).toBeFalsy();
+    expect(PRODUCT_ENQUIRY_FIELDS.find((f) => f.name === "deliveryDate")?.required).toBeFalsy();
+    expect(CONSULTANCY_ENQUIRY_FIELDS.find((f) => f.name === "email")?.required).toBe(true);
+    expect(INSTITUTIONAL_ENQUIRY_FIELDS.find((f) => f.name === "email")?.required).toBe(true);
+
+    const consultancyResult = validateEnquiry(CONSULTANCY_ENQUIRY_FIELDS, {
+      fullName: "Kamau",
+      phone: "0729 476 345",
+      email: "",
+      farmLocation: "Nyandarua",
+      farmingType: "Crop farming",
+      service: "Crop production guidance",
+      stage: "Planning",
+      assistance: "Need seed spacing advice",
+    });
+    expect(consultancyResult.ok).toBe(false);
+    if (!consultancyResult.ok) {
+      expect(consultancyResult.errors["email"]).toBe("Email address is required");
+    }
+
+    const productResult = validateEnquiry(PRODUCT_ENQUIRY_FIELDS, {
+      fullName: "Wanjiru",
+      phone: "0729 476 345",
+      email: "",
+      products: "Fresh Eggs",
+      quantity: "10",
+      unit: "trays",
+      deliveryLocation: "Nairobi",
+      deliveryDate: "2026-12-30",
+      requirements: "",
+    });
+    expect(productResult.ok).toBe(true);
+    if (productResult.ok) {
+      const msg = formatEnquiryMessage(
+        "Produce & Product Enquiry",
+        PRODUCT_ENQUIRY_FIELDS,
+        productResult.data,
+      );
+      expect(msg).toContain("Product(s) interested in: Fresh Eggs");
+      expect(msg).toContain("Preferred unit: trays");
+      expect(msg).toContain("Preferred delivery date: 2026-12-30");
     }
   });
 });
