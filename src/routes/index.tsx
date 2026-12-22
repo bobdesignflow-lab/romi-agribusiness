@@ -2,10 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CtaBand } from "@/components/site/CtaBand";
+import { FarmLifePreview } from "@/components/site/FarmLifePreview";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
 import { CheckList, Container, Eyebrow, SectionHeading } from "@/components/site/Section";
 import { Split } from "@/components/site/Split";
+import { TestimonialCarousel } from "@/components/site/TestimonialCarousel";
 import { Button } from "@/components/ui/button";
 import { productById } from "@/lib/catalogue";
 import { IMG } from "@/lib/images";
@@ -85,9 +87,9 @@ function Index() {
           className="absolute inset-0 -z-10 bg-linear-to-t from-forest-deep via-forest-deep/45 to-forest-deep/50"
           aria-hidden="true"
         />
-        <Container className="max-w-[118rem] px-6 pb-14 pt-40 lg:px-8">
+        <Container className="pb-14 pt-40">
           <Eyebrow>Nyandarua · Limuru · Kenya</Eyebrow>
-          <h1 className="mt-7 max-w-5xl text-[2.9rem] leading-[1.02] text-balance sm:text-7xl lg:max-w-none lg:text-[6.25rem] lg:text-wrap">
+          <h1 className="mt-7 max-w-5xl text-[2.9rem] leading-[1.02] text-balance sm:text-7xl lg:text-[6.25rem]">
             Rooted in Agriculture. <em className="text-gold">Growing</em> for Tomorrow.
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
@@ -286,6 +288,8 @@ function Index() {
         </Button>
       </Split>
 
+      <TestimonialCarousel />
+
       <Split
         reverse
         className="bg-secondary"
@@ -312,6 +316,8 @@ function Index() {
           </Link>
         </Button>
       </Split>
+
+      <FarmLifePreview />
 
       <CtaBand />
     </>

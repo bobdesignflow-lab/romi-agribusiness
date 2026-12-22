@@ -15,6 +15,7 @@ import { Route as ConsultancyRouteImport } from './routes/consultancy'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FarmsRouteImport } from './routes/farms'
 import { Route as InstitutionalSupplyRouteImport } from './routes/institutional-supply'
+import { Route as LifeOnOurFarmsRouteImport } from './routes/life-on-our-farms'
 import { Route as ProductsRouteImport } from './routes/products'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const InstitutionalSupplyRoute = InstitutionalSupplyRouteImport.update({
   path: '/institutional-supply',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LifeOnOurFarmsRoute = LifeOnOurFarmsRouteImport.update({
+  id: '/life-on-our-farms',
+  path: '/life-on-our-farms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/farms': typeof FarmsRoute
   '/institutional-supply': typeof InstitutionalSupplyRoute
+  '/life-on-our-farms': typeof LifeOnOurFarmsRoute
   '/products': typeof ProductsRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/farms': typeof FarmsRoute
   '/institutional-supply': typeof InstitutionalSupplyRoute
+  '/life-on-our-farms': typeof LifeOnOurFarmsRoute
   '/products': typeof ProductsRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/farms': typeof FarmsRoute
   '/institutional-supply': typeof InstitutionalSupplyRoute
+  '/life-on-our-farms': typeof LifeOnOurFarmsRoute
   '/products': typeof ProductsRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/farms'
     | '/institutional-supply'
+    | '/life-on-our-farms'
     | '/products'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/farms'
     | '/institutional-supply'
+    | '/life-on-our-farms'
     | '/products'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/farms'
     | '/institutional-supply'
+    | '/life-on-our-farms'
     | '/products'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FarmsRoute: typeof FarmsRoute
   InstitutionalSupplyRoute: typeof InstitutionalSupplyRoute
+  LifeOnOurFarmsRoute: typeof LifeOnOurFarmsRoute
   ProductsRoute: typeof ProductsRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstitutionalSupplyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/life-on-our-farms': {
+      id: '/life-on-our-farms'
+      path: '/life-on-our-farms'
+      fullPath: '/life-on-our-farms'
+      preLoaderRoute: typeof LifeOnOurFarmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products': {
       id: '/products'
       path: '/products'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FarmsRoute: FarmsRoute,
   InstitutionalSupplyRoute: InstitutionalSupplyRoute,
+  LifeOnOurFarmsRoute: LifeOnOurFarmsRoute,
   ProductsRoute: ProductsRoute,
 }
 export const routeTree = rootRouteImport

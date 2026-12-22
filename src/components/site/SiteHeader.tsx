@@ -29,26 +29,26 @@ export function SiteHeader() {
           : "border-b border-transparent bg-transparent text-primary-foreground",
       )}
     >
-      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-6 px-6 lg:px-10">
+      <div className="mx-auto flex h-20 w-full max-w-[90rem] items-center justify-between gap-4 px-6 2xl:gap-6 2xl:px-8">
         <Link to="/" aria-label="ROMI Agribusiness home" className="shrink-0">
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 xl:flex 2xl:gap-7">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: true }}
               activeProps={{ className: "text-gold after:scale-x-100" }}
-              className="relative py-2 text-sm font-medium tracking-wide transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:text-gold hover:after:scale-x-100"
+              className="relative whitespace-nowrap py-2 text-sm font-medium tracking-wide transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:text-gold hover:after:scale-x-100"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <div className="hidden h-10 items-center gap-2.5 rounded-md bg-gold px-4 text-sm font-medium whitespace-nowrap text-gold-foreground sm:flex">
             <Phone className="size-4 shrink-0" />
             {PHONES.map((p, i) => (

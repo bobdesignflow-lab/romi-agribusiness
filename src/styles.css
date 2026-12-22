@@ -78,6 +78,8 @@
   --color-cream: var(--cream);
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-testimonial-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-testimonial-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: 0 30px 60px -30px color-mix(in oklab, var(--forest-deep) 45%, transparent);
 }
 
@@ -204,6 +206,25 @@
   animation: hero-zoom 14s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+@keyframes testimonial-marquee-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.testimonial-marquee {
+  animation: testimonial-marquee-ltr 58s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-marquee-wrap:hover .testimonial-marquee,
+.testimonial-marquee-wrap:focus-within .testimonial-marquee {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .reveal {
     opacity: 1;
@@ -213,5 +234,10 @@
 
   .hero-zoom {
     animation: none;
+  }
+
+  .testimonial-marquee {
+    animation: none;
+    transform: none;
   }
 }
