@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+
+import { ALL_PRODUCTS } from "@/lib/catalogue";
+import { formatEnquiryMessage, validateEnquiry, type EnquiryField } from "@/lib/enquiry";
+import { PHONES, whatsappUrl } from "@/lib/site";
+
+describe("product availability", () => {
+  it("lists every product as available", () => {
+    expect(ALL_PRODUCTS.length).toBeGreaterThan(0);
+    expect(ALL_PRODUCTS.filter((p) => p.availability !== "available")).toEqual([]);
+  });
+
+  it("lists no cattle or dairy", () => {
+    const text = ALL_PRODUCTS.map((p) => `${p.name} ${p.description}`).join(" ");
+    expect(text).not.toMatch(/cattle|dairy|milk|cow|beef/i);
+  });
+});
+
+describe("enquiries", () => {
+  const fields: EnquiryField[] = [
+    { name: "name", label: "Name", kind: "text", required: true },
+    { name: "phone", label: "Phone", kind: "tel", required: true },
+    { name: "email", label: "Email", kind: "email" },
+  ];
+
+  it("go to both ROMI numbers, the 0729 line first", () => {
+    expect(PHONES.map((p) => p.display)).toEqual(["0729 476 345", "0713 911 222"]);
+    expect(whatsappUrl(PHONES[0].intl, "Hi there")).toBe(
+      "https://wa.me/254729476345?text=Hi%20there",
+    );
+  });
+
+  it("rejects a missing name and a bad phone or email", () => {
+    const result = validateEnquiry(fields, { name: " ", phone: "abc", email: "nope" });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(Object.keys(result.errors).sort()).toEqual(["email", "name", "phone"]);
+  });
+
+  it("accepts a valid enquiry and leaves empty optional fields out of the message", () => {
+    const result = validateEnquiry(fields, { name: "Wanjiru", phone: "0712 345 678", email: "" });
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(formatEnquiryMessage("General enquiry", fields, result.data)).toBe(
+        "ROMI Agribusiness — General enquiry\nName: Wanjiru\nPhone: 0712 345 678",
+      );
+    }
+  });
+});
